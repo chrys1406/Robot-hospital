@@ -37,45 +37,39 @@ export default function LoginDialog({ open, onClose }) {
     }
   }
 
+  const input = 'mt-1 w-full rounded-xl border border-tinta/25 bg-white px-4 py-3 text-lg outline-none focus:border-altiplano'
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/60 p-4" onMouseDown={onClose}>
       <div
         role="dialog" aria-modal="true" aria-labelledby="login-title"
-        className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-sm rounded-2xl bg-clinico p-6 shadow-xl"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <h2 id="login-title" className="text-lg font-bold text-slate-900">Acceso del personal</h2>
-        <p className="mt-1 text-sm text-slate-500">Ingresa con las credenciales que te dio el hospital.</p>
+        <h2 id="login-title" className="font-display text-2xl font-extrabold">Acceso del personal</h2>
+        <p className="mt-1 text-apagado">Ingresa con las credenciales que te dio el hospital.</p>
 
         <form onSubmit={submit} className="mt-5 space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">Correo</label>
-            <input
-              id="login-email" ref={emailRef} type="email" required autoComplete="username"
-              value={email} onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
-            />
+            <label htmlFor="login-email" className="block text-sm font-bold">Correo</label>
+            <input id="login-email" ref={emailRef} type="email" required autoComplete="username"
+              value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
           </div>
           <div>
-            <label htmlFor="login-pass" className="block text-sm font-medium text-slate-700">Contraseña</label>
-            <input
-              id="login-pass" type="password" required autoComplete="current-password"
-              value={password} onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
-            />
+            <label htmlFor="login-pass" className="block text-sm font-bold">Contraseña</label>
+            <input id="login-pass" type="password" required autoComplete="current-password"
+              value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
           </div>
 
-          {error && (
-            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
-          )}
+          {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-emergencia">{error}</p>}
 
           <div className="flex gap-3">
             <button type="button" onClick={onClose}
-              className="flex-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              className="flex-1 rounded-xl border border-tinta/25 px-4 py-3 font-bold hover:bg-hielo">
               Cancelar
             </button>
             <button type="submit" disabled={busy}
-              className="flex-1 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60">
+              className="flex-1 rounded-xl bg-altiplano px-4 py-3 font-bold text-white hover:bg-altiplano-oscuro disabled:opacity-60">
               {busy ? 'Ingresando…' : 'Ingresar'}
             </button>
           </div>

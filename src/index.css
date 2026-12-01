@@ -5,3 +5,46 @@
   to { opacity: 1; transform: none; }
 }
 .bubble-pop { animation: bubble-pop 0.25s ease-out; }
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+
+  --color-hielo: #eef3f6;
+  --color-clinico: #fbfdfe;
+  --color-tinta: #0f2f3a;
+  --color-apagado: #4a6572;
+  --color-altiplano: #0e6ba8;
+  --color-altiplano-oscuro: #0a5385;
+  --color-cielo: #cfe6f3;
+  --color-ocre: #f0b429;
+  --color-emergencia: #c62828;
+
+  --color-piso-0: #2f8f83;
+  --color-piso-1: #3b6fb6;
+  --color-piso-2: #b24f82;
+  --color-piso-3: #d08a1e;
+
+  --color-prio-baja: #2e7d5b;
+  --color-prio-bajamedia: #f2c230;
+  --color-prio-media: #b85000;
+  --color-prio-alta: #c62828;
+}
+
+html {
+  background-color: var(--color-hielo);
+  color: var(--color-tinta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-altiplano);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
