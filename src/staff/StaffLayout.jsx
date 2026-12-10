@@ -2,11 +2,14 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthProvider'
 import { NAV, ROLE_LABEL } from './nav'
 import NotificationBell from './components/NotificationBell'
+import AssistantDock from './components/AssistantDock'
+import ChangePassword from './ChangePassword'
 
 export default function StaffLayout() {
-  const { profile, signOut } = useAuth()
+  const { profile, session, signOut } = useAuth()
   const navigate = useNavigate()
   const tabs = NAV[profile.role] ?? []
+    if (session?.user?.user_metadata?.must_change_password) return <ChangePassword />
 
   return (
     <div className="min-h-svh bg-hielo text-tinta">
@@ -57,6 +60,8 @@ export default function StaffLayout() {
       <main className="mx-auto max-w-7xl px-4 py-8">
         <Outlet />
       </main>
+
+      {profile.role === 'medico' && <AssistantDock />}
     </div>
   )
 }

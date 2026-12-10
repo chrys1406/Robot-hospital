@@ -10,7 +10,7 @@ export function useWard() {
   const load = useCallback(async () => {
     const { data: adms, error } = await supabase
       .from('admissions')
-      .select('id, bed, admitted_at, spo2_scale, patient_id, patients(id, code, full_name, birth_date, sex), services(name)')
+            .select('id, bed, admitted_at, spo2_scale, patient_id, responsible_doctor_id, profiles:responsible_doctor_id(full_name), patients(id, code, full_name, birth_date, sex), services(name)')
       .is('discharged_at', null)
       .order('bed')
     if (error) { setState({ loading: false, error: 'No se pudo cargar el tablero.', rows: [] }); return }

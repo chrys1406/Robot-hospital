@@ -133,7 +133,7 @@ adminRoutes.post('/users/:id/reset-password', async (c) => {
   if (target.role === 'director') return c.json({ error: 'No se puede modificar a otro director' }, 403)
 
   const password = tempPassword()
-  const { error } = await adminDb().auth.admin.updateUserById(id, { password })
+  const { error } = await adminDb().auth.admin.updateUserById(id, { password, user_metadata: { must_change_password: true } })
   if (error) { console.error('[admin] reset', error.message); return c.json({ error: 'No se pudo restablecer' }, 500) }
   await db.rpc('log_audit', { p_action: 'usuario.contrasena_restablecida', p_entity_type: 'profile', p_entity_id: id })
   return c.json({ temporaryPassword: password })

@@ -11,6 +11,12 @@ import Alerts from './staff/pages/Alerts'
 import Followups from './staff/pages/Followups'
 import Placeholder from './staff/pages/Placeholder'
 import { HOME } from './staff/nav'
+import Patient from './staff/pages/Patient'
+import Messages from './staff/pages/Messages'
+import Supervision from './staff/pages/Supervision'
+import Users from './staff/pages/Users'
+import Audit from './staff/pages/Audit'
+import Quality from './staff/pages/Quality'
 
 const CLINICAL = ['enfermeria', 'jefatura_enfermeria', 'medico']
 const NURSING = ['enfermeria', 'jefatura_enfermeria']
@@ -35,6 +41,12 @@ export default function AppRouter() {
             <Route path="signos" element={<RequireRole roles={CLINICAL}><VitalsForm /></RequireRole>} />
             <Route path="alertas" element={<Alerts />} />
             <Route path="seguimiento" element={<RequireRole roles={NURSING}><Followups /></RequireRole>} />
+            <Route path="paciente/:id" element={<RequireRole roles={CLINICAL}><Patient /></RequireRole>} />
+            <Route path="mensajes" element={<RequireRole roles={CLINICAL}><Messages /></RequireRole>} />
+            <Route path="supervision" element={<RequireRole roles={['jefatura_enfermeria']}><Supervision /></RequireRole>} />
+            <Route path="usuarios" element={<RequireRole roles={['director']}><Users /></RequireRole>} />
+            <Route path="auditoria" element={<RequireRole roles={['director', 'calidad']}><Audit /></RequireRole>} />
+            <Route path="cumplimiento" element={<RequireRole roles={['calidad']}><Quality /></RequireRole>} />
             <Route path="*" element={<Placeholder />} />
           </Route>
 

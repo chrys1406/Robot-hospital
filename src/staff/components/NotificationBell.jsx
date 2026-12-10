@@ -6,7 +6,7 @@ import { ago } from '../news2'
 const target = (n) =>
   n.ref_type === 'alert' ? `/app/alertas?alerta=${n.ref_id}`
   : n.ref_type === 'followup_request' ? '/app/seguimiento'
-  : n.ref_type === 'conversation' ? '/app/mensajes'
+  : n.ref_type === 'conversation' ? `/app/mensajes?c=${n.ref_id}`
   : null
 
 export default function NotificationBell() {
