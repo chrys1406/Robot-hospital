@@ -3,7 +3,6 @@ import { AuthProvider, useAuth } from './auth/AuthProvider'
 import RequireRole from './auth/RequireRole'
 import PublicHome from './pages/PublicHome'
 import FollowupPage from './pages/FollowupPage'
-import RobotDev from './App'
 import StaffLayout from './staff/StaffLayout'
 import Board from './staff/pages/Board'
 import VitalsForm from './staff/pages/VitalsForm'
@@ -33,7 +32,6 @@ export default function AppRouter() {
         <Routes>
           <Route path="/" element={<PublicHome />} />
           <Route path="/seguimiento/:token" element={<FollowupPage />} />
-          <Route path="/dev/robot" element={<RobotDev />} />
 
           <Route path="/app" element={<RequireRole><StaffLayout /></RequireRole>}>
             <Route index element={<StaffIndex />} />
