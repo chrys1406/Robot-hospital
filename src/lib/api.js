@@ -1,6 +1,7 @@
 import { supabase } from './supabase'
 
 const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8787'
+console.log('API BASE:', BASE)
 
 export class ApiError extends Error {
   constructor(message, status) {
