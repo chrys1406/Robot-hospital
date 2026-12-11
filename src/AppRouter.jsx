@@ -8,6 +8,7 @@ import Board from './staff/pages/Board'
 import VitalsForm from './staff/pages/VitalsForm'
 import Alerts from './staff/pages/Alerts'
 import Followups from './staff/pages/Followups'
+import Patients from './staff/pages/Patients'
 import Placeholder from './staff/pages/Placeholder'
 import { HOME } from './staff/nav'
 import Patient from './staff/pages/Patient'
@@ -18,7 +19,7 @@ import Audit from './staff/pages/Audit'
 import Quality from './staff/pages/Quality'
 
 const CLINICAL = ['enfermeria', 'jefatura_enfermeria', 'medico']
-const NURSING = ['enfermeria', 'jefatura_enfermeria']
+
 
 function StaffIndex() {
   const { profile } = useAuth()
@@ -38,7 +39,8 @@ export default function AppRouter() {
             <Route path="tablero" element={<RequireRole roles={CLINICAL}><Board /></RequireRole>} />
             <Route path="signos" element={<RequireRole roles={CLINICAL}><VitalsForm /></RequireRole>} />
             <Route path="alertas" element={<Alerts />} />
-            <Route path="seguimiento" element={<RequireRole roles={NURSING}><Followups /></RequireRole>} />
+            <Route path="seguimiento" element={<RequireRole roles={CLINICAL}><Followups /></RequireRole>} />
+            <Route path="pacientes" element={<RequireRole roles={['jefatura_enfermeria']}><Patients /></RequireRole>} />
             <Route path="paciente/:id" element={<RequireRole roles={CLINICAL}><Patient /></RequireRole>} />
             <Route path="mensajes" element={<RequireRole roles={CLINICAL}><Messages /></RequireRole>} />
             <Route path="supervision" element={<RequireRole roles={['jefatura_enfermeria']}><Supervision /></RequireRole>} />

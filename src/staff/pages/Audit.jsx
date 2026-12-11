@@ -5,14 +5,15 @@ import { ROLE_LABEL } from '../nav'
 
 const PAGE = 25
 const GROUPS = [
-  ['', 'Todas las acciones'], ['alerta.%', 'Alertas'], ['paciente.%', 'Consulta de expedientes'],
+  ['', 'Todas las acciones'], ['alerta.%', 'Alertas'], ['paciente.%', 'Pacientes (consulta, registro y alta)'],
   ['historial.%', 'Historial clínico (consulta y compartir)'], ['asistente.%', 'Asistente'], ['mensaje.%', 'Mensajes'],
-  ['usuario.%', 'Usuarios'], ['seguimiento.%', 'Seguimiento'], ['reglas.%', 'Reglas clínicas'],
+  ['usuario.%', 'Usuarios'], ['seguimiento.%', 'Seguimiento'], ['consentimiento.%', 'Consentimientos'],, ['reglas.%', 'Reglas clínicas'],
 ]
 const LABEL = {
   'alerta.generada': 'Alerta generada', 'alerta.acusada': 'Alerta acusada', 'alerta.en_atencion': 'Alerta en atención',
   'alerta.accion': 'Acción registrada en una alerta', 'alerta.cerrada': 'Alerta cerrada', 'alerta.escalada': 'Alerta escalada',
-  'paciente.consultado': 'Expediente consultado', 'historial.consultado': 'Historial clínico consultado',
+  'paciente.consultado': 'Expediente consultado', 'paciente.registrado': 'Paciente registrado', 'paciente.alta': 'Paciente dado de alta',
+  'paciente.telefono': 'Teléfono del paciente actualizado', 'consentimiento.otorgado': 'Consentimiento registrado', 'consentimiento.retirado': 'Consentimiento retirado', 'historial.consultado': 'Historial clínico consultado',
   'historial.compartido': 'Historial compartido', 'historial.revocado': 'Acceso al historial quitado',
   'documento.creado': 'Documento clínico creado', 'mensaje.via_asistente': 'Mensaje enviado desde el asistente',
   'asistente.consulta': 'Consulta al asistente', 'reglas.aprobadas': 'Reglas NEWS2 aprobadas',

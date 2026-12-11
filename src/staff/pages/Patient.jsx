@@ -7,6 +7,8 @@ import { useNow } from '../useNow'
 import PriorityBadge from '../components/PriorityBadge'
 import VitalsChart from '../components/VitalsChart'
 import ShareDialog from '../components/ShareDialog'
+import PatientAdmin from '../components/PatientAdmin'
+import FollowupSection from '../components/FollowupSection'
 import { PRIORITY, STATUS_LABEL, ago, age, fmtDateTime } from '../news2'
 
 const DOC_LABEL = { historia_clinica: 'Historia clínica', epicrisis: 'Epicrisis', laboratorio: 'Laboratorio', imagen: 'Imagen', indicaciones: 'Indicaciones', otro: 'Otro' }
@@ -194,6 +196,10 @@ export default function Patient() {
             )}
             {openAlerts.length > 0 && <p className="mt-3 text-sm font-bold text-emergencia">{openAlerts.length} abierta{openAlerts.length > 1 ? 's' : ''}</p>}
           </section>
+
+          <FollowupSection patientId={patient.id} showEmpty={adm?.tracking === 'alta_con_seguimiento'} />
+
+          <PatientAdmin patient={patient} adm={adm} onChanged={loadData} />
 
           {isDoctor && shares.length > 0 && (
             <section className={card} aria-labelledby="shr">

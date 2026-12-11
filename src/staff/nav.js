@@ -7,6 +7,7 @@ export const ROLE_LABEL = {
 }
 
 const TABLERO = { to: 'tablero', label: 'Tablero del servicio' }
+const PACIENTES = { to: 'pacientes', label: 'Pacientes' }
 const ALERTAS = { to: 'alertas', label: 'Alertas' }
 const SIGNOS = { to: 'signos', label: 'Signos vitales' }
 const SEGUIMIENTO = { to: 'seguimiento', label: 'Seguimiento' }
@@ -18,8 +19,8 @@ const CUMPLIMIENTO = { to: 'cumplimiento', label: 'Cumplimiento' }
 
 export const NAV = {
   enfermeria: [TABLERO, SIGNOS, ALERTAS, SEGUIMIENTO, MENSAJES],
-  jefatura_enfermeria: [SUPERVISION, TABLERO, ALERTAS, SEGUIMIENTO, MENSAJES],
-  medico: [{ ...TABLERO, label: 'Mis pacientes' }, ALERTAS, MENSAJES],
+  jefatura_enfermeria: [SUPERVISION, TABLERO, PACIENTES, ALERTAS, SEGUIMIENTO, MENSAJES],
+  medico: [{ ...TABLERO, label: 'Mis pacientes' }, ALERTAS, SEGUIMIENTO, MENSAJES],
   calidad: [CUMPLIMIENTO, ALERTAS, AUDITORIA],
   director: [USUARIOS, AUDITORIA],
 }

@@ -19,9 +19,9 @@ const GREETING = /^(hola+|buenas|buen dia|buenos dias|buenas tardes|buenas noche
 const FAREWELL = /^(gracias|muchas gracias|chau|adios|hasta luego|nos vemos)[\s!.¡]*$/
 
 const EMERGENCY_REPLY =
-  'Lo que describes puede ser una emergencia. Por favor dirígete ahora mismo a Emergencias del Hospital del Norte, que atiende las 24 horas, o pide a alguien cercano que te lleve. Si ya estás en el hospital, avisa de inmediato al personal más cercano.'
+  'Lo que describes puede ser una emergencia. Llama ahora al 161 (ambulancias SUMA, gratis, las 24 horas) o al 168, o dirígete de inmediato a Emergencias del Hospital del Norte, que atiende las 24 horas. También puedes pedir a alguien cercano que te lleve. Si ya estás en el hospital, avisa al personal más cercano.'
 const SELF_HARM_REPLY =
-  'Lamento mucho que te sientas así, y gracias por decirlo. Tu seguridad es lo más importante: por favor acude ahora a Emergencias del hospital o pide a una persona de confianza que te acompañe. No tienes que pasar por esto solo.'
+  'Lamento mucho que te sientas así, y gracias por decirlo. Tu seguridad es lo más importante: por favor llama ahora al 161 (gratis, las 24 horas) o acude a Emergencias del Hospital del Norte, o pide a una persona de confianza que te acompañe. No tienes que pasar por esto solo.'
 
 export function matchLocalRule(text) {
   const t = norm(text).trim()
