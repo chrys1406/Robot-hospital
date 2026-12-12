@@ -50,6 +50,12 @@ export const declarations = [
     parameters: { type: 'object', properties: { paciente_id: id, colega_id: id, motivo: { type: 'string' } }, required: ['paciente_id', 'colega_id'] } },
   { name: 'proponer_mensaje', description: 'Prepara un mensaje para otro médico. NO lo envía: queda pendiente de confirmación del médico.',
     parameters: { type: 'object', properties: { colega_id: id, texto: { type: 'string' }, paciente_id: { type: 'string', description: 'Paciente relacionado (opcional)' } }, required: ['colega_id', 'texto'] } },
+    { name: 'armar_tabla', description: 'Arma una tabla con datos leídos de una foto o documento, o dictados por el médico, para que pueda descargarla como Excel o PDF. Úsala cuando pida convertir a Excel, a PDF o a tabla. Transcribe los datos tal como aparecen: no inventes ni corrijas valores.',
+    parameters: { type: 'object', properties: {
+      titulo: { type: 'string', description: 'Título corto de la tabla' },
+      columnas: { type: 'array', items: { type: 'string' }, description: 'Nombres de las columnas' },
+      filas: { type: 'array', items: { type: 'array', items: { type: 'string' } }, description: 'Cada fila es una lista de textos en el mismo orden que las columnas' },
+    }, required: ['titulo', 'columnas', 'filas'] } },
 ]
 
 // ───────── Ejecución: cada herramienta corre con la sesión del médico ─────────
@@ -211,6 +217,19 @@ export function buildTools({ db, uid, mode }) {
       return {
         pending: { type: 'send_message', summary, token },
         forModel: { estado: 'pendiente_de_confirmacion', colega: c.full_name },
+      }
+    },
+        async armar_tabla(args) {
+      const a = z.object({
+        titulo: z.string().trim().min(1).max(80),
+        columnas: z.array(z.string().max(60)).min(1).max(12),
+        filas: z.array(z.array(z.union([z.string(), z.number()]).transform(String)).max(12)).min(1).max(200),
+      }).parse(args)
+      const filas = a.filas.map((f) => a.columnas.map((_, i) => String(f[i] ?? '').slice(0, 200)))
+      return {
+        directReply: `Armé la tabla «${a.titulo}» con ${filas.length} ${filas.length === 1 ? 'fila' : 'filas'}. Revísala y descárgala como Excel o PDF.`,
+        display: { kind: 'tabla', titulo: a.titulo, columnas: a.columnas, filas },
+        forModel: { ok: true, filas: filas.length },
       }
     },
   }

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PriorityBadge from './PriorityBadge'
 
@@ -99,7 +100,50 @@ function Historial({ d }) {
   )
 }
 
-const RENDER = { citas: Citas, alertas: Alertas, pacientes: Pacientes, estado: Estado, historial: Historial }
+// Tabla armada por el asistente (por ejemplo, datos leídos de una foto) para bajarla como Excel o PDF
+function Tabla({ d }) {
+  const [busy, setBusy] = useState('')
+  const [err, setErr] = useState('')
+
+  async function save(kind) {
+    setBusy(kind)
+    setErr('')
+    try {
+      const { downloadExcel, downloadPdf } = await import('../exportTable')
+      await (kind === 'xlsx' ? downloadExcel(d) : downloadPdf(d))
+    } catch {
+      setErr('No se pudo crear el archivo. Inténtalo de nuevo.')
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const btn = 'rounded-lg border border-tinta/25 px-3 py-1.5 text-sm font-bold hover:bg-hielo disabled:opacity-50'
+  return (
+    <div className={box}>
+      <p className="font-bold">{d.titulo}</p>
+      <div className="mt-2 max-h-64 overflow-auto rounded-lg border border-tinta/10">
+        <table className="w-full text-left text-xs">
+          <thead className="sticky top-0 bg-hielo">
+            <tr>{d.columnas.map((c, i) => <th key={i} className="px-2 py-1 font-bold">{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {d.filas.map((f, i) => (
+              <tr key={i} className="border-t border-tinta/10">{f.map((v, j) => <td key={j} className="px-2 py-1">{v}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button disabled={!!busy} onClick={() => save('xlsx')} className={btn}>{busy === 'xlsx' ? 'Creando…' : 'Descargar Excel'}</button>
+        <button disabled={!!busy} onClick={() => save('pdf')} className={btn}>{busy === 'pdf' ? 'Creando…' : 'Descargar PDF'}</button>
+      </div>
+      {err && <p role="alert" className="mt-2 font-bold text-emergencia">{err}</p>}
+    </div>
+  )
+}
+
+const RENDER = { citas: Citas, alertas: Alertas, pacientes: Pacientes, estado: Estado, historial: Historial, tabla: Tabla }
 
 export function Cards({ items }) {
   return items.map((d, i) => {
