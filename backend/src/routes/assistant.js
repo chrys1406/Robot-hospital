@@ -17,15 +17,22 @@ const chatSchema = z.object({
   message: z.string().trim().min(1).max(1000),
   history: z.array(z.object({ role: z.enum(['user', 'assistant']), text: z.string().max(1500) })).max(10).default([]),
   focusPatientId: z.string().uuid().nullish(),
+  image: z.object({
+    mime: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+    data: z.string().min(100).max(2_500_000).regex(/^[A-Za-z0-9+/]+={0,2}$/),
+  }).nullish(),
 })
 
 const clean = (t) => t.replace(/[*_#`>]/g, '').replace(/\s+/g, ' ').trim()
 const textOf = (content) => (content?.parts ?? []).filter((p) => p.text && !p.thought).map((p) => p.text).join('').trim()
 
-function toContents(history, message) {
+function toContents(history, message, image) {
   const turns = [...history, { role: 'user', text: message }]
   while (turns.length && turns[0].role !== 'user') turns.shift()
-  return turns.map((t) => ({ role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.text }] }))
+  const contents = turns.map((t) => ({ role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.text }] }))
+  // La foto viaja solo en el último mensaje del médico
+  if (image) contents[contents.length - 1].parts.push({ inlineData: { mimeType: image.mime, data: image.data } })
+  return contents
 }
 
 const modeCache = new Map()
@@ -48,19 +55,22 @@ assistantRoutes.post('/chat', perUser(20), async (c) => {
   const t0 = Date.now()
   const parsed = chatSchema.safeParse(await c.req.json().catch(() => null))
   if (!parsed.success) return c.json({ error: 'Mensaje no válido' }, 400)
-  const { message, history, focusPatientId } = parsed.data
+  const { message, history, focusPatientId, image } = parsed.data
   const db = c.get('db'), profile = c.get('profile'), uid = c.get('user').id
 
   const [mode, focus] = await Promise.all([aiMode(db, profile.center_id), loadFocus(db, focusPatientId)])
+  if (image && mode !== 'completo') {
+    return c.json({ error: 'Las fotos solo se pueden analizar si la dirección activó el modo de IA «completo». Hoy los datos clínicos no salen del sistema.' }, 403)
+  }
   const system = buildAssistantPrompt({ profile, focus, mode })
   const tools = buildTools({ db, uid, mode })
-  const contents = toContents(history, message)
+  const contents = toContents(history, message, image)
 
   const display = [], pending = [], used = []
   let reply = '', newFocus = focus
   try {
     for (let step = 0; step < 4 && !reply; step++) {
-      const data = await geminiGenerate({ system, contents, tools: [{ functionDeclarations: declarations }], timeoutMs: 8000 })
+      const data = await geminiGenerate({ system, contents, tools: [{ functionDeclarations: declarations }], timeoutMs: image ? 20000 : 8000, maxOutputTokens: image ? 4096 : 1024 })
       const content = data?.candidates?.[0]?.content
       const calls = (content?.parts ?? []).filter((p) => p.functionCall).map((p) => p.functionCall)
       if (!calls.length) { reply = clean(textOf(content)); break }
@@ -90,8 +100,14 @@ assistantRoutes.post('/chat', perUser(20), async (c) => {
   if (used.length) {
     await db.rpc('log_audit', { p_action: 'asistente.consulta', p_detail: { herramientas: used }, p_via_assistant: true })
   }
+  if (image) {
+    await db.rpc('log_audit', {
+      p_action: 'asistente.foto', p_patient: newFocus?.id ?? null,
+      p_detail: { tamano_kb: Math.round((image.data.length * 0.75) / 1024) }, p_via_assistant: true,
+    })
+  }
   c.header('Server-Timing', `total;dur=${Date.now() - t0}`)
-  console.log('[assistant/chat]', { tools: used, total: Date.now() - t0 })
+  console.log('[assistant/chat]', { tools: used, foto: !!image, total: Date.now() - t0 })
   return c.json({ reply, display, pending, focus: newFocus, ms: Date.now() - t0 })
 })
 
